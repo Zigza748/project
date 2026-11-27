@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap');
-:root { --ink:#18322d; --muted:#667773; --cream:#f5f1e9; --paper:#fbfaf7; --orange:#e7623e; --yellow:#f2c94c; --line:#dce2dc; }
+:root { --ink:#0d2b1d; --muted:#4a5d54; --cream:#f2ede0; --paper:#faf8f2; --orange:#d4af37; --yellow:#1b4d3e; --line:#d8d2c2; }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; }
 body { background:var(--paper); color:var(--ink); font-family:'DM Sans',sans-serif; line-height:1.5; }

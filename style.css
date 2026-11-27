@@ -240,3 +240,19 @@ footer { background:var(--ink); color:white; padding:56px 6vw 25px; }
 @media (max-width:560px) { .join-dialog,.auth-dialog { padding:38px 24px 28px; } }
 @media (max-width:850px) { .navbar { gap:20px; padding:18px 5vw; } .nav-links { gap:15px; } .nav-links li:nth-child(n+4) { display:none; } .hero { min-height:850px; padding:150px 8vw 80px; } .hero:after { bottom:0; height:300px; left:8vw; right:8vw; top:auto; width:auto; } .poster-trigger { bottom:45px; height:310px; right:10vw; top:auto; width:210px; } .hero-poster { bottom:0; height:310px; right:0; top:0; width:210px; } .hero-note { bottom:25px; left:8vw; } .intro,.work-section,.stories-section { padding:75px 8vw; } .project-grid { grid-template-columns:1fr 1fr; } .project-large { grid-column:1/-1; } }
 @media (max-width:560px) { .navbar { flex-wrap:wrap; } .navbar nav { order:3; width:100%; } .nav-links { justify-content:space-between; } .account-actions { gap:8px; } .account-link { font-size:11px; } .account-register { font-size:11px; padding:10px 13px; } .hero { min-height:850px; } .poster-trigger { bottom:45px; height:280px; right:50%; transform:translateX(50%) rotate(2deg); width:190px; } .hero-poster { bottom:0; height:280px; right:0; top:0; transform:none; width:190px; } .hero-actions { align-items:flex-start; flex-direction:column; gap:20px; } .intro-layout,.support-section,.story-grid { grid-template-columns:1fr; } .impact-row { flex-wrap:wrap; gap:22px; margin-top:55px; } .circle-link { margin-left:0; } .project-grid { grid-template-columns:1fr; } .project-large { grid-column:auto; } .project-large .project-image,.project-image { height:235px; } .section-heading { align-items:flex-start; flex-direction:column; gap:22px; } .support-section { gap:35px; } .story-image { min-height:250px; } .story-gallery-section { padding:75px 8vw; } .story-gallery { grid-template-columns:1fr; } .story-gallery img,.story-gallery img:nth-child(1),.story-gallery img:nth-child(2),.story-gallery img:nth-child(3),.story-gallery img:nth-child(4),.story-gallery img:nth-child(5) { grid-column:auto; grid-row:auto; } .story-video-section { padding:75px 8vw; } .story-video-frame { padding:8px; } .footer-top,.footer-bottom { align-items:flex-start; flex-direction:column; gap:20px; } .footer-bottom div { flex-wrap:wrap; } }
+@media (max-width: 560px) {
+  .hero {
+    min-height: auto;
+    padding: 130px 6vw 48px;
+  }
+
+  .poster-trigger,
+  .hero-poster {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    margin: 24px auto 0;
+  }
+}

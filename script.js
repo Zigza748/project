@@ -356,4 +356,49 @@ if (joinDialog && joinButton && dialogClose && joinForm && formSuccess) {
     });
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector(".contact-form");
+  const commentsList = document.getElementById("commentsList");
+  const STORAGE_KEY = "kabarkada_comments";
 
+  if (!form || !commentsList) return;
+
+  let comments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+  function renderComments() {
+    commentsList.innerHTML = "";
+    comments.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "comment-card";
+
+      const author = document.createElement("div");
+      author.className = "comment-author";
+      author.textContent = item.name;
+
+      const message = document.createElement("div");
+      message.className = "comment-text";
+      message.textContent = item.comment;
+
+      card.appendChild(author);
+      card.appendChild(message);
+      commentsList.appendChild(card);
+    });
+  }
+
+  renderComments();
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("contact-name").value.trim();
+    const comment = document.getElementById("contact-message").value.trim();
+
+    if (!name || !comment) return;
+
+    comments.unshift({ name, comment });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+
+    renderComments();
+    form.reset();
+  });
+});

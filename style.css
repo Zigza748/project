@@ -1497,3 +1497,36 @@ footer {
     margin: 24px auto 0;
   }
 }
+
+.comments-section {
+  margin-top: 32px;
+}
+
+.comments-section h3 {
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+.comments-list {
+  display: grid;
+  gap: 12px;
+}
+
+.comment-card {
+  background: #ffffff;
+  border-left: 4px solid #e05a36;
+  padding: 14px 18px;
+  border-radius: 6px;
+}
+
+.comment-author {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.comment-text {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

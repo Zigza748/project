@@ -356,6 +356,7 @@ if (joinDialog && joinButton && dialogClose && joinForm && formSuccess) {
     });
 }
 
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector(".contact-form");
   const commentsList = document.getElementById("commentsList");
@@ -367,19 +368,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderComments() {
     commentsList.innerHTML = "";
-    comments.forEach((item) => {
+    comments.forEach((item, index) => {
       const card = document.createElement("div");
       card.className = "comment-card";
+
+      const header = document.createElement("div");
+      header.className = "comment-header";
 
       const author = document.createElement("div");
       author.className = "comment-author";
       author.textContent = item.name;
 
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "comment-delete";
+      deleteBtn.textContent = "Delete";
+      deleteBtn.setAttribute("aria-label", `Delete comment by ${item.name}`);
+
+      deleteBtn.addEventListener("click", () => {
+        comments.splice(index, 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+        renderComments();
+      });
+
+      header.appendChild(author);
+      header.appendChild(deleteBtn);
+
       const message = document.createElement("div");
       message.className = "comment-text";
       message.textContent = item.comment;
 
-      card.appendChild(author);
+      card.appendChild(header);
       card.appendChild(message);
       commentsList.appendChild(card);
     });

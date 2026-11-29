@@ -1498,6 +1498,7 @@ footer {
   }
 }
 
+
 .comments-section {
   margin-top: 32px;
 }
@@ -1529,4 +1530,34 @@ footer {
   font-size: 0.92rem;
   line-height: 1.5;
   white-space: pre-wrap;
+}
+
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.comment-header .comment-author {
+  margin-bottom: 0;
+}
+
+.comment-delete {
+  background: transparent;
+  border: 1px solid #d0cec4;
+  color: #6b6b6b;
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.comment-delete:hover {
+  border-color: #c93b2b;
+  color: #c93b2b;
+  background: #fff5f5;
 }
